@@ -110,7 +110,10 @@ namespace kanzi
        if (cfg._ignoreDotFiles == true) {
            size_t idx = target.rfind(PATH_SEPARATOR);
 
-           if ((idx != std::string::npos) && (idx < target.length() - 1) && (target[idx + 1] == '.'))
+           // Handle bare filenames (no path separator): idx == npos
+           const size_t nameIdx = (idx == std::string::npos) ? 0 : idx + 1;
+
+           if ((nameIdx < target.length()) && (target[nameIdx] == '.'))
                return;
        }
 
