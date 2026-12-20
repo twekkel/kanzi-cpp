@@ -86,7 +86,7 @@ namespace kanzi {
 
    KANZI_ALWAYS_INLINE int Global::stretch(int d)
    {
-       return STRETCH[d];
+       return STRETCH[(d < 0) ? 0 : ((d > 4095) ? 4095 : d)];
    }
 
    // x cannot be 0
