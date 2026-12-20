@@ -788,6 +788,7 @@ T FileCompressTask<T>::run()
                 delete ifs;
                 delete _cos;
                 _cos = nullptr;
+                CLEANUP_COMP_OS
                 stringstream sserr;
                 sserr << "Cannot open input file '" << inputName << "'";
                 return T(Error::ERR_OPEN_FILE, 0, 0, sserr.str());
