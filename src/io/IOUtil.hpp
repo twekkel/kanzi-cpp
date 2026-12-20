@@ -297,6 +297,11 @@ namespace kanzi
       res = mkdir(path.c_str(), mode);
 #endif
 
+      // Tolerate EEXIST for the final directory, consistent with
+      // the intermediate directory handling in the loop above.
+      if ((res != 0) && (errno == EEXIST))
+          return 0;
+
       return (res == 0) ? 0 : errno;
    }
 
