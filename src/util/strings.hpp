@@ -43,9 +43,21 @@ limitations under the License.
 
 inline void to_binary(int num, char* buffer, int length)
 {
+    if ((buffer == nullptr) || (length <= 0))
+        return;
+
+    // Clamp: need at least 1 char for NUL terminator
+    if (length == 1) {
+        buffer[0] = '\0';
+        return;
+    }
+
+    // Use unsigned to avoid sign-extension on right shift of negative num
+    unsigned int unum = static_cast<unsigned int>(num);
+
     for (int i = length - 2; i >= 0; i--) {
-        buffer[i] = (num & 1) ? '1' : '0';
-        num >>= 1;
+        buffer[i] = (unum & 1) ? '1' : '0';
+        unum >>= 1;
     }
 
     buffer[length - 1] = '\0';
