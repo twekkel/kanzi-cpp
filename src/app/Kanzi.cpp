@@ -611,6 +611,8 @@ int processCommandLine(int argc, const char* argv[], Context& map, Printer& log)
         if ((arg == "-x") || (arg == "-x32") || (arg == "-x64")) {
             if (checksum > 0) {
                 WARNING_OPT_DUPLICATE(arg, "true");
+                ctx = -1;
+                continue; // Keep first value, consistent with --checksum= and --from
             }
 
             ctx = -1;
