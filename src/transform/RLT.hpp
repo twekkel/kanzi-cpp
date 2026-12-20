@@ -41,7 +41,15 @@ namespace kanzi
 
        bool inverse(SliceArray<byte>& pSrc, SliceArray<byte>& pDst, int length);
 
-       int getMaxEncodedLength(int srcLen) const { return (srcLen <= 512) ? srcLen + 32 : srcLen; }
+       // Required encoding output buffer size.
+       // Overhead: 1 header byte (escape) + escape-byte doubling.
+       // The escape byte is the least frequent value, appearing at most
+       // srcLen/256 times when all 256 symbols are present. Each occurrence
+       // costs 1 extra byte. Add margin for safety.
+       int getMaxEncodedLength(int srcLen) const
+       {
+           return (srcLen <= 512) ? srcLen + 32 : srcLen + (srcLen >> 8) + 16;
+       }
 
    private:
        static const int RUN_LEN_ENCODE1;
